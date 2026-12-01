@@ -4,18 +4,17 @@ Katalyst's public [Homebrew](https://brew.sh) tap. It holds the package definiti
 
 ## Use
 
-Add the tap once, then install packages by name:
+Add and trust the tap once, then install packages by name:
 
 ```sh
 brew tap katalystng/public
+brew trust katalystng/public
 brew install okf-go
 ```
 
-`brew upgrade` follows new releases. A package also installs in one command, without the tap step:
+Homebrew loads packages from a tap outside its own only after the tap is trusted. `brew upgrade` follows new releases.
 
-```sh
-brew install katalystng/public/okf-go
-```
+The macOS binaries are unsigned for now. Each package clears the macOS quarantine attribute from its binary at install, and Homebrew checks each download against its checksum.
 
 ## Packages
 
